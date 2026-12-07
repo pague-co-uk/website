@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import nodemailer from 'nodemailer';
-import { deliverEnquiry, readLimitedJson, smtpOptions, validateEnquiry } from '@/lib/enquiry';
+import { deliverEnquiry, formatEnquiry, readLimitedJson, smtpOptions, validateEnquiry } from '@/lib/enquiry';
 export const dynamic = 'force-dynamic';
 const attempts = new Map<string, {count:number; until:number}>();
 export async function POST(request:NextRequest){
@@ -18,7 +18,7 @@ export async function POST(request:NextRequest){
  if(typeof data.website==='string'&&data.website.trim())return NextResponse.json({ok:true});
  const details=validateEnquiry(data);if(!details)return NextResponse.json({error:'Please check your details and try again.'},{status:400});
  const config=smtpOptions(process.env);if(!config)return NextResponse.json({error:'Email delivery is not configured yet.'},{status:503});
- const {name,email,company,interest,message,kind,country,phone,businessUrl}=details;
- const delivered=await deliverEnquiry(async()=>{const transport=nodemailer.createTransport(config.transport);return transport.sendMail({from:config.from,to:'sales@pague.co.uk',replyTo:email,subject:`${kind==='onboarding'?'Onboarding request':'Website enquiry'}: ${interest}`,text:`Name: ${name}\nEmail: ${email}\nCompany: ${company||'Not provided'}\nInterest: ${interest}\n${kind==='onboarding'?`Country: ${country}\nPhone: ${phone}\nBusiness website: ${businessUrl||'Not provided'}\n`:''}\n${message}`})});
+ const content=formatEnquiry(details);
+ const delivered=await deliverEnquiry(async()=>{const transport=nodemailer.createTransport(config.transport);return transport.sendMail({from:config.from,to:'sales@pague.co.uk',replyTo:details.email,...content})});
  return delivered?NextResponse.json({ok:true},{headers:{'Cache-Control':'no-store'}}):NextResponse.json({error:'We could not send your enquiry right now.'},{status:502});
 }
