@@ -1,0 +1,16 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import ts from 'typescript';
+const source=await readFile(new URL('../lib/enquiry.ts',import.meta.url),'utf8');
+const compiled=ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+const { smtpOptions, validateEnquiry, readLimitedJson, logDeliveryFailure, deliverEnquiry }=await import(`data:text/javascript;base64,${Buffer.from(compiled).toString('base64')}`);
+
+const relay={SMTP_HOST:'smtp-relay.gmail.com',SMTP_PORT:'587',SMTP_FROM:'Pague Website <sales@pague.co.uk>',SMTP_EHLO_NAME:'pague.co.uk'};
+const valid={kind:'enquiry',name:'Jane',email:'jane@example.com',interest:'Payments',message:'Hello'};
+test('relay requires STARTTLS without authentication',()=>{const options=smtpOptions(relay);assert.equal(options.transport.secure,false);assert.equal(options.transport.requireTLS,true);assert.equal(options.transport.auth,undefined);assert.equal(options.transport.name,'pague.co.uk');assert.equal(options.from,relay.SMTP_FROM);assert.equal(options.transport.greetingTimeout,10000)});
+test('authenticated and implicit TLS transports remain supported',()=>{const options=smtpOptions({...relay,SMTP_PORT:'465',SMTP_SECURE:'true',SMTP_USER:'user',SMTP_PASSWORD:'secret'});assert.equal(options.transport.secure,true);assert.equal(options.transport.requireTLS,false);assert.deepEqual(options.transport.auth,{user:'user',pass:'secret'});assert.equal(smtpOptions({...relay,SMTP_USER:'user'}),null)});
+test('validates input and rejects header injection',()=>{assert.equal(validateEnquiry(valid).email,valid.email);assert.equal(validateEnquiry({...valid,email:'a@example.com\r\nBcc: x@example.com'}),null);assert.equal(validateEnquiry({...valid,name:'Jane\nBcc: x@example.com'}),null);assert.equal(validateEnquiry({...valid,kind:'onboarding'}),null);assert.equal(validateEnquiry({...valid,interest:'anything'}),null)});
+test('limits actual body bytes without relying on content-length',async()=>{await assert.rejects(readLimitedJson(new Request('https://pague.co.uk',{method:'POST',body:JSON.stringify({value:'x'.repeat(12000)})})),/too_large/);await assert.rejects(readLimitedJson(new Request('https://pague.co.uk',{method:'POST',body:'[]'})),/invalid/)});
+test('SMTP errors log only sanitized diagnostic fields',()=>{const logs=[];const old=console.error;console.error=value=>logs.push(value);try{const id=logDeliveryFailure({code:'EAUTH',responseCode:535,command:'AUTH',message:'secret customer@example.com',response:'secret'});const entry=JSON.parse(logs[0]);assert.equal(entry.requestId,id);assert.equal(entry.code,'EAUTH');assert.equal(entry.responseCode,535);assert.equal(entry.command,'AUTH');assert.doesNotMatch(logs[0],/secret|customer/)}finally{console.error=old}});
+test('delivery failures and rejected recipients do not report success',async()=>{const old=console.error;console.error=()=>{};try{assert.equal(await deliverEnquiry(async()=>{throw Object.assign(new Error('failed'),{code:'ECONNECTION'})}),false);assert.equal(await deliverEnquiry(async()=>({accepted:[]})),false);assert.equal(await deliverEnquiry(async()=>({accepted:['sales@pague.co.uk']})),true)}finally{console.error=old}});

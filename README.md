@@ -41,6 +41,8 @@ The following images are from Pexels, which lists them as free to use. Review th
 
 Set `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_FROM`, and, when required, `SMTP_USER` and `SMTP_PASSWORD`. Set `SMTP_SECURE=true` for implicit TLS (usually port 465). Configure the sender and server with an authorized mail provider and enable TLS. The enquiry and onboarding forms send to `sales@pague.co.uk` with the visitor's address in Reply-To. Without SMTP configuration the form reports that delivery is unavailable and offers the direct email address. Configure trusted proxy headers and durable rate limiting at the deployment edge; the included in-memory limit is per process and is not a replacement for edge controls.
 
+For Google Workspace IP-authenticated relay, use the values in `.env.example`, authorize the production server's public IPv4 and IPv6 addresses and require TLS in Workspace. Leave both SMTP credential variables unset. For providers requiring authentication, set both variables. Port 587 uses STARTTLS and requires the server to advertise it; port 465 with `SMTP_SECURE=true` uses implicit TLS. Certificate verification stays enabled. `SMTP_EHLO_NAME` optionally sets the EHLO hostname. Keep actual environment files and credentials out of version control. See [deployment and troubleshooting](docs/email-deployment.md) for Nginx protection and operational checks.
+
 Form submissions accept the public origins `https://pague.co.uk` and `https://www.pague.co.uk`, even when the app runs behind a reverse proxy. For a separate staging deployment, set `ENQUIRY_ALLOWED_ORIGIN` to its exact HTTPS origin (without a trailing slash). Only set it to a domain controlled by Pague.
 
 ## Pink accent experiment
