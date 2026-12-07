@@ -41,6 +41,8 @@ The following images are from Pexels, which lists them as free to use. Review th
 
 Set `SMTP_HOST`, `SMTP_PORT` (default 587), `SMTP_FROM`, and, when required, `SMTP_USER` and `SMTP_PASSWORD`. Set `SMTP_SECURE=true` for implicit TLS (usually port 465). Configure the sender and server with an authorized mail provider and enable TLS. The enquiry and onboarding forms send to `sales@pague.co.uk` with the visitor's address in Reply-To. Without SMTP configuration the form reports that delivery is unavailable and offers the direct email address. Configure trusted proxy headers and durable rate limiting at the deployment edge; the included in-memory limit is per process and is not a replacement for edge controls.
 
+Form submissions accept the public origins `https://pague.co.uk` and `https://www.pague.co.uk`, even when the app runs behind a reverse proxy. For a separate staging deployment, set `ENQUIRY_ALLOWED_ORIGIN` to its exact HTTPS origin (without a trailing slash). Only set it to a domain controlled by Pague.
+
 ## Pink accent experiment
 
 The optional pink accents are isolated in `app/pink-experiment.css`, imported by `app/layout.tsx`. They affect the navigation CTA and onboarding link, selected homepage headings and section markers, the Payments card, small homepage decorations, the photo tag, footer accent, and focus outlines. To roll back the experiment, remove the `./pink-experiment.css` import from `app/layout.tsx`; the underlying blue styles remain in `globals.css`.

@@ -3,7 +3,14 @@ import nodemailer from 'nodemailer';
 export const dynamic = 'force-dynamic';
 const attempts = new Map<string, {count:number; until:number}>();
 export async function POST(request:NextRequest){
- const origin=request.headers.get('origin');if(!origin||origin!==request.nextUrl.origin)return NextResponse.json({error:'Invalid request origin.'},{status:403});
+ // The request URL may contain an internal HTTP origin behind the production
+ // reverse proxy. Compare the browser's Origin to trusted public origins instead
+ // of trusting forwarded headers or the proxy's internal URL.
+ const origin=request.headers.get('origin');
+ const allowedOrigins=new Set(['https://pague.co.uk','https://www.pague.co.uk']);
+ if(process.env.ENQUIRY_ALLOWED_ORIGIN)allowedOrigins.add(process.env.ENQUIRY_ALLOWED_ORIGIN);
+ if(process.env.NODE_ENV!=='production'&&['localhost','127.0.0.1'].includes(request.nextUrl.hostname))allowedOrigins.add(request.nextUrl.origin);
+ if(!origin||!allowedOrigins.has(origin))return NextResponse.json({error:'Invalid request origin.'},{status:403});
  if(Number(request.headers.get('content-length')||0)>12000)return NextResponse.json({error:'Enquiry is too large.'},{status:413});
  let data:Record<string,unknown>;try{data=await request.json();if(!data||typeof data!=='object'||Array.isArray(data))throw Error()}catch{return NextResponse.json({error:'Invalid enquiry.'},{status:400})}
  const field=(key:string)=>typeof data[key]==='string'?(data[key] as string).trim():'';
