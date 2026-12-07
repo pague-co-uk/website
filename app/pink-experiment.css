@@ -10,3 +10,36 @@ body{color:#40313b;background:#fffdfc}.header{background:#fffdfc;border-color:#f
 .developers-preview,.dev-hero{background:#523b49;color:#fff}.developers-preview h2 em,.dev-hero h1 span{color:#f2b7cc}.developers-preview p,.dev-hero p{color:#e0cdd5}.code-window,.dev-hero-code{background:#624654;border-color:#866574}.code-head,.code-bottom{border-color:#866574;color:#e5c9d5}.code-window pre{color:#f9ebf0}.code-blue,.code-key,.code-value,.code-bottom a,.dev-hero-code span,.dev-hero-code b{color:#f3bfce}.code-comment{color:#cdb0bd}.dev-hero-code div{border-color:#866574;color:#dbbdca}.dev-body.section{background:#faf5f5}.dev-nav{background:#f8edf0;border-color:#ecdde2}.dev-nav a{color:#745764}.dev-nav a:hover,.dev-nav a:focus-visible{background:#f2dce4;color:#90244e}.dev-nav a span,.resource-eyebrow{color:#aa3263}.dev-content{background:#fffdfc;border-color:#eee2e6}.resource-card{background:#fffdfc;border-color:#eadde2}.resource-card h3{color:#503c46}.resource-card a{color:#a72c5e;border-color:#eee2e6}.resource-card-blue{background:#694a59;border-color:#694a59}.resource-card-blue h3{color:white}.resource-card-blue a,.resource-card-blue .resource-eyebrow{color:#f5c5d7}.doc-section p{color:#796870}.base-url,.doc-note{background:#fbf0f3;border-color:#eed9e2}.doc-note{border-left-color:#b23a6b}.doc-section code:not(pre code){background:#f7ebef;color:#923055}.doc-code{background:#493342}.endpoint b{background:#f8e8ee;color:#a72c5e}.endpoint b.get{background:#f2eee9;color:#80644e}
 .cta-section,.small-cta{background:linear-gradient(110deg,#963257,#b94f75);color:#fff}.cta-inner h2 em,.small-cta h2 em{color:#ffdbe6}.cta-inner p{color:#fbe9ef}.cta-inner .section-label,.small-cta .section-label{color:#f4c7d6}footer{background:#4b3541;color:#fff7fa}.footer-logo{color:#f3b0ca}.footer-logo span,.footer-tag span{color:#f8d5e1}.footer-grid p,.footer-grid>div>a{color:#e1ccd5}.footer-grid .footer-link{color:#ffd9e6}.footer-tag,.footer-bottom{color:#cbb0bd}.footer-bottom{border-color:#735663}
 a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#a72c5e}
+
+/* Soft pink palette, inspired by the reference swatches. Keep this block
+   separate so the previous rose experiment can be restored easily. */
+:root{--navy:#333039;--ink:#333039;--blue:#a21e5b;--bright:#cf3f80;--cyan:#f39abd;--muted:#706a70;--pale:#fff5f8;--line:#f3dce5;--accent-pink:#d43d82;--accent-pink-light:#ffe4ee}
+body,.trust-strip,.intro,.possibilities,.inner-content{color:#333039;background:#fffdfd}
+.header,.nav-dropdown,.product-card,.inner-card,.dev-content,.resource-card{background:#fffdfd}
+.hero,.inner-hero{background:#fff1f6}
+.glow-one{background:#ffb8d280}.glow-two{background:#ffe0e998}
+.hero h1,.inner-hero h1,.home-page .intro h2,.home-page .possibilities h2,.home-page .section-heading h2,.product-card h3,.inner-card h3{color:#333039}
+.hero h1 span,.inner-hero h1 span,.home-page .intro h2 em,.home-page .possibilities h2 em,.home-page .section-heading h2 em{color:#b52769}
+.button-primary{background:#f69bc0;color:#30232b}.button-primary:hover{background:#ed7cac}
+.button-outline{background:#fff9fb;border-color:#edbfd1;color:#674252}
+.nav-cta{background:#ffe1ec;color:#8d2454}.nav-cta:hover{background:#ffcadd}
+.onboarding-link,.text-link,.products-footer a,.inner-card-link,.inner-card a,.card-tag,.inner-card-top b,.card-arrow,.resource-card a,.dash-logo,.photo-tag,.photo-caption-icon{color:#a21e5b}
+.section-label span,.trust-inner svg,.benefit>svg,.dev-nav a span,.resource-eyebrow{color:#c32e72}
+.eyebrow span{background:#f072a6;box-shadow:0 0 0 5px #ffdeeb}
+.products,.detail-section,.dev-body.section{background:#fff6f9}
+.product-icon,.doc-icon,.dash-icon,.mini-icon,.home-page .float-card>span{background:#ffe4ee;color:#b52769}
+.dash-panel{background:linear-gradient(125deg,#f595ba,#f6b3ca);color:#382834}.dash-panel small,.dash-panel-top>span{color:#603a4e}.chart i{background:#fff0f5}
+.orbit{border-color:#f7cada}.orbit-dot,.home-page .orbit-dot.dot-two{background:#f078aa;box-shadow:0 0 0 8px #ffe4ee}
+.developers-preview,.dev-hero,footer{background:#38343b;color:#fff9fb}
+.developers-preview h2 em,.dev-hero h1 span{color:#ffb6d1}.developers-preview p,.dev-hero p{color:#e9dfe3}
+.code-window,.dev-hero-code{background:#49424a;border-color:#776873}.code-head,.code-bottom,.dev-hero-code div{border-color:#776873;color:#f3d8e3}
+.code-blue,.code-key,.code-value,.code-bottom a,.dev-hero-code span,.dev-hero-code b{color:#ffbdd5}
+.dev-nav{background:#fff0f5;border-color:#f3dce5}.dev-nav a{color:#694c59}.dev-nav a:hover,.dev-nav a:focus-visible{background:#ffdeeb;color:#8d2454}
+.resource-card-blue{background:#514a50;border-color:#514a50}.resource-card-blue a,.resource-card-blue .resource-eyebrow{color:#ffc4da}
+.doc-code{background:#38343b}.base-url,.doc-note{background:#fff0f5;border-color:#f3dce5}.doc-note{border-left-color:#ed83ae}
+.endpoint b{background:#ffe4ee;color:#a21e5b}
+.cta-section,.small-cta{background:linear-gradient(110deg,#f7a5c5,#ffc5d9);color:#332b31}
+.cta-inner h2 em,.small-cta h2 em{color:#86224f}.cta-inner p,.cta-inner .section-label,.small-cta .section-label{color:#674354}
+.button-white{background:#fff;color:#92245a}
+.footer-logo{color:#ffadd0}.footer-logo span,.footer-tag span{color:#ffd4e4}.footer-grid p,.footer-grid>div>a{color:#e9dfe3}.footer-grid .footer-link{color:#ffc4da}.footer-tag,.footer-bottom{color:#cfc0c8}.footer-bottom{border-color:#625761}
+a:focus-visible,summary:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline-color:#a21e5b}
